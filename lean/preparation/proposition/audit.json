@@ -1,0 +1,97 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "Singular positive semidefinite inputs lie outside the paper question and the target assumptions. Positive definite matrices admit the ordinary inverse.",
+      "clause": "strictly-positive-inputs",
+      "conclusion": "The target asks for the stated implication on every pair satisfying these hypotheses, including pairs that need not commute.",
+      "definitions": "Section 1 defines strict positivity as positivity with invertibility. Matrix.PosDef gives the finite-dimensional strict positivity required for both inputs.",
+      "dependencies": "Mathlib supplies complex matrices and Matrix.PosDef. The ambient space of the matrix instance is the corresponding finite-dimensional complex Hilbert space.",
+      "hypotheses": "The binders A.PosDef and B.PosDef require both input matrices to be positive definite, matching the two occurrences of strict positivity in the source domain.",
+      "nonvacuity": "Both inputs can be the identity in size two, so the matrix hypotheses admit a concrete pair.",
+      "quantifiers": "The paper lets the strictly positive pair A and B vary independently on the same complex Hilbert space. The target varies both matrices independently at each size.",
+      "scope_and_credit": "The strict positivity convention comes from §1 on p. 1. Problem 3.11 applies it to A and B on p. 10, and the frozen target chooses finite matrices.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The source gives a wider domain for the second operand of the ordinary mean. Every call within this target has a positive definite second operand.",
+      "clause": "ordinary-geometric-mean",
+      "conclusion": "The helper computes the ordinary geometric mean with the fixed exponent one-half at the inner power, as required by the spectral mean formula.",
+      "definitions": "The half power of the inner X inverse-half sandwich is multiplied on both sides by X to the one-half power, in the exact order of the displayed definition.",
+      "dependencies": "The helper calls matrixPower for all three exponents and uses ordinary matrix multiplication on both sides of the inner factor.",
+      "hypotheses": "The application in the spectral mean has first operand A inverse and second operand B. Both are strictly positive under the input hypotheses.",
+      "nonvacuity": "For two identity matrices the inverse half powers, interior square root and exterior half powers all evaluate to identity.",
+      "quantifiers": "The helper takes arbitrary same-size square matrices. The requested identity for the geometric mean applies when the helper operands are strictly positive.",
+      "scope_and_credit": "The ordinary geometric mean is the one-half case of the weighted geometric mean on p. 1 in §1.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The definition is part of the family indexed by the closed unit interval on p. 2. The proposition uses only the interior weights other than one-half.",
+      "clause": "weighted-spectral-mean",
+      "conclusion": "The helper returns the §1 weighted spectral geometric mean A natural_t B and is used on both sides of Problem 3.11.",
+      "definitions": "Define P as the real t power of the ordinary mean of A inverse and B. The matrix result is the ordered product P A P.",
+      "dependencies": "The sandwich uses matrix inverse, geometricMean, matrixPower and matrix multiplication, with the same definitions used for the powered inputs.",
+      "hypotheses": "Strict positivity makes A inverse and the ordinary geometric mean well-defined, and the weight assumptions are attached to the final proposition.",
+      "nonvacuity": "With A and B both identity, P is identity at every admissible weight, so the antecedent of the target is realized.",
+      "quantifiers": "The same real weight t indexes the left and right copies of the sandwich power, and the helper is applied to every admissible pair.",
+      "scope_and_credit": "The source adopts this family in §1 on p. 2, and Problem 3.11 addresses this family with the ordinary geometric mean in the sandwich.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At q equal to one the spectral powers fix the inputs, so the consequent is the antecedent. Exponent zero is outside the target interval.",
+      "clause": "real-spectral-powers-and-order",
+      "conclusion": "The two comparisons in the target use the Löwner order and compare the respective matrices to the identity matrix of their common size.",
+      "definitions": "The continuous functional calculus applies the real scalar function x raised to p to the matrix. The scoped matrix order is the positive semidefinite difference order.",
+      "dependencies": "Target lines 3 and 25–27 use MatrixOrder and the matrix unit. Lines 5–7 use Mathlib continuous functional calculus for the real powers.",
+      "hypotheses": "Positive definite inputs and positive definite means place the relevant powers on positive spectra, including the inverse half powers of strictly positive matrices.",
+      "nonvacuity": "At size two the identity is a positive definite input, its spectral powers are identity and the order is reflexive at identity.",
+      "quantifiers": "The helper permits all real exponents p. Its calls supply one-half, minus one-half, the admissible weight t or the common exponent q as required.",
+      "scope_and_credit": "The Löwner order is defined in §1 on p. 1. The source uses real powers in the two means on pp. 1–2 and in Problem 3.11 on p. 10.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Both weight endpoints and the midpoint are excluded. The exponent one is included and exponent zero is excluded, exactly as on p. 10.",
+      "clause": "weight-and-exponent-range",
+      "conclusion": "For each admissible t and q the statement asks that the same-weight implication hold for every positive definite pair at every finite dimension.",
+      "definitions": "The weight set is the open interval from zero to one with one-half removed. The power set is the positive half-open interval with upper endpoint one.",
+      "dependencies": "The scalar constraints are ordinary real inequalities, disequality and division. The sufficient range from Theorem 3.9 supplies context for the question.",
+      "hypotheses": "The five Lean hypotheses are 0 < t, t < 1, t different from one-half, 0 < q and q at most one, in the order of the binders.",
+      "nonvacuity": "For example, t equal to one-quarter and q equal to one-half satisfy all five scalar hypotheses.",
+      "quantifiers": "Both t and q are universally quantified real variables before the size and pair binders, giving the same universal scope as the paper question.",
+      "scope_and_credit": "Problem 3.11 sets the requested range. Theorem 3.9 and Remark 3.10 on p. 9 record what was known in the cited preprint.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At exponent one the implication is reflexive. The negation can be shown by a pair for which the antecedent holds and the consequent fails at an allowed exponent.",
+      "clause": "same-weight-implication",
+      "conclusion": "The consequent is the powered-input mean being at most the identity. The Lean arrow has the direction from the unpowered mean to the powered-input mean.",
+      "definitions": "Both sides use spectralGeometricMean at the same t. The right side applies the same real exponent q to each input before the mean.",
+      "dependencies": "The implication uses the earlier matrixPower and spectralGeometricMean helpers and the same matrix order for both comparisons.",
+      "hypotheses": "The antecedent is the unpowered mean being at most the identity in Löwner order, in addition to the scalar and positivity hypotheses.",
+      "nonvacuity": "The antecedent holds for the size-two identity pair. The cited counterexample uses another strictly positive pair with the antecedent true.",
+      "quantifiers": "The implication is inside the universal binders over the weights, powers, sizes and positive definite input pairs.",
+      "scope_and_credit": "The affirmative implication is the question posed by Seo, Wada and Yamazaki. The separately registered TrureTuring result gives its negation on finite matrices.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The size binder includes m equal to zero, where the unique empty matrix has trivial order. The cited witness uses size two.",
+      "clause": "finite-dimensional-scope",
+      "conclusion": "A finite-dimensional counterexample to this universal restriction is also a counterexample to the unrestricted operator implication in Problem 3.11.",
+      "definitions": "Positive definite complex m by m matrices are exactly the strictly positive linear operators on the standard m-dimensional complex Hilbert space.",
+      "dependencies": "Matrix uses Fin m for rows and columns and complex entries, with Mathlib providing the required finite index instances.",
+      "hypotheses": "The matrix restriction applies to the target carrier. Strict positivity of both inputs and all the source parameter constraints are retained.",
+      "nonvacuity": "Size two supplies concrete inputs in the matrix domain and is an actual Hilbert-space instance of the source question.",
+      "quantifiers": "The Lean problem quantifies over every natural size m and all pairs of complex matrices indexed by Fin m. The paper ranges over strictly positive operators.",
+      "scope_and_credit": "The README discloses the finite-dimensional scope. The paper supplies the operator question and the fixed TrureTuring result refutes the specified matrix restriction.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "f92e1ca917b890851111cc42f40f874a6d263593b20accb929c638bb7c054037",
+  "repository": "lean4human/L4H-20261210-043651-F537-seo-wada-yamazaki-problem-3-11-spectral-ando-hiai",
+  "reviewer_operation": "site-review-pAaqwJohwW4i22UZybSxDj7v3mAQm80mCQ_BReIjiFA",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "Problem 3.11 on p. 10 consists of the strict positivity assumptions, the weight with its midpoint removed, the positive exponent range with upper endpoint one and the indicated implication. Section 1 on pp. 1–2 defines the required order and means. The clauses anchor all these ingredients and the expressly described finite-dimensional restriction to the frozen README and Target.lean.",
+  "source_digest": "ac280d1ecd6750b79616b1e2a51d45efacb990961c90553caddb6f424abdccee",
+  "target_id": "proposition"
+}
