@@ -1,0 +1,113 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let $A,B$ be bounded, strictly positive operators on a complex Hilbert space. Write $\\#$ for the geometric mean and $\\natural_t$ for the weighted spectral geometric mean, defined by",
+      "id": "strictly-positive-inputs",
+      "lean_fragment": "    ∀ (m : ℕ) (A B : Matrix (Fin m) (Fin m) ℂ), A.PosDef → B.PosDef →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "X\\mathbin{\\#}Y\n= X^{1/2}\\bigl(X^{-1/2}YX^{-1/2}\\bigr)^{1/2}X^{1/2},",
+      "id": "ordinary-geometric-mean",
+      "lean_fragment": "noncomputable def SWYProblem311.geometricMean {n : Type*} [Fintype n] [DecidableEq n]\n    (A B : Matrix n n ℂ) : Matrix n n ℂ :=\n  SWYProblem311.matrixPower A (1 / 2) *\n    SWYProblem311.matrixPower\n      (SWYProblem311.matrixPower A (-1 / 2) * B *\n        SWYProblem311.matrixPower A (-1 / 2)) (1 / 2) *\n    SWYProblem311.matrixPower A (1 / 2)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "A\\natural_t B=(A^{-1}\\mathbin{\\#}B)^t A(A^{-1}\\mathbin{\\#}B)^t .",
+      "id": "weighted-spectral-mean",
+      "lean_fragment": "noncomputable def SWYProblem311.spectralGeometricMean {n : Type*} [Fintype n] [DecidableEq n]\n    (A B : Matrix n n ℂ) (t : ℝ) : Matrix n n ℂ :=\n  let P := SWYProblem311.matrixPower (SWYProblem311.geometricMean A⁻¹ B) t\n  P * A * P",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Strict positivity means positivity and bounded invertibility. All real powers use spectral functional calculus. The order is the Löwner order, and $I$ is the identity on the same space as $A$ and $B$.",
+      "id": "real-spectral-powers-and-order",
+      "lean_fragment": "noncomputable def SWYProblem311.matrixPower {n : Type*} [Fintype n] [DecidableEq n]\n    (A : Matrix n n ℂ) (p : ℝ) : Matrix n n ℂ :=\n  cfc (fun x : ℝ => x ^ p) A",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Is the following implication valid for every such pair $A,B$, every $t\\in(0,1)\\setminus\\{1/2\\}$ and every $0<q\\le 1$?",
+      "id": "weight-and-exponent-range",
+      "lean_fragment": "  ∀ (t q : ℝ), 0 < t → t < 1 → t ≠ 1 / 2 → 0 < q → q ≤ 1 →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "A\\natural_t B\\le I \\quad\\Longrightarrow\\quad A^q\\natural_t B^q\\le I .",
+      "id": "same-weight-implication",
+      "lean_fragment": "      SWYProblem311.spectralGeometricMean A B t ≤ 1 →\n      SWYProblem311.spectralGeometricMean\n        (SWYProblem311.matrixPower A q) (SWYProblem311.matrixPower B q) t ≤ 1",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The Lean target states this implication for positive definite complex $m\\times m$ matrices in every dimension $m$. A counterexample in any dimension also answers the operator question in the negative.",
+      "id": "finite-dimensional-scope",
+      "lean_fragment": "    ∀ (m : ℕ) (A B : Matrix (Fin m) (Fin m) ℂ), A.PosDef → B.PosDef →",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-b54c7f1fc5040d6714b3867d1125d9248bfd42cf",
+  "reading": {
+    "en": {
+      "contribution": "The frozen Lean proposition states the affirmative implication for all finite complex positive definite matrices, preserving the spectral powers, the common weight and the Löwner comparison to identity.",
+      "credit": "Yuki Seo, Shuhei Wada and Takeaki Yamazaki posed Problem 3.11 in arXiv:2512.22807v1. The separately cited TrureTuring declaration supplies the refutation using complex two-by-two positive definite matrices.",
+      "motivation": "Theorem 3.9 proves the implication for $0\\le q\\le\\min\\{t/(1-t),(1-t)/t\\}$. Problem 3.11 asks whether all positive exponents up to one are admissible at each nonmidpoint interior weight.",
+      "statement": "Let $A,B$ be bounded, strictly positive operators on a complex Hilbert space. Write $\\#$ for the geometric mean and $\\natural_t$ for the weighted spectral geometric mean, defined by\n\n$$\nX\\mathbin{\\#}Y\n= X^{1/2}\\bigl(X^{-1/2}YX^{-1/2}\\bigr)^{1/2}X^{1/2},\n\\qquad\nA\\natural_t B=(A^{-1}\\mathbin{\\#}B)^t A(A^{-1}\\mathbin{\\#}B)^t .\n$$\n\nIs the following implication valid for every such pair $A,B$, every $t\\in(0,1)\\setminus\\{1/2\\}$ and every $0<q\\le 1$?\n\n$$\nA\\natural_t B\\le I \\quad\\Longrightarrow\\quad A^q\\natural_t B^q\\le I .\n$$\n\nThe Lean target states this implication for positive definite complex $m\\times m$ matrices in every dimension $m$. A counterexample in any dimension also answers the operator question in the negative.",
+      "title": "The Ando–Hiai property for the weighted spectral geometric mean (Seo–Wada–Yamazaki, Problem 3.11)"
+    },
+    "zh": {
+      "contribution": "冻结的 Lean 命题对任意有限维复正定矩阵陈述肯定式，保留实数谱幂、相同权重及与恒等矩阵的 Löwner 比较。",
+      "credit": "Seo、Wada 与 Yamazaki 在 arXiv:2512.22807v1 中提出问题 3.11。另行引用的 TrureTuring 声明用复二阶正定矩阵给出否证。",
+      "motivation": "定理 3.9 给出的充分范围是 $0\\le q\\le\\min\\{t/(1-t),(1-t)/t\\}$。问题 3.11 问，对开区间内除中点外的每个权重，蕴含式是否可扩展到所有不超过一的正指数。",
+      "statement": "设 $A,B$ 是复希尔伯特空间上的有界严格正算子。记几何均值为 $\\#$，加权谱几何均值为 $\\natural_t$，定义如下。\n\n$$\nX\\mathbin{\\#}Y\n= X^{1/2}\\bigl(X^{-1/2}YX^{-1/2}\\bigr)^{1/2}X^{1/2},\n\\qquad\nA\\natural_t B=(A^{-1}\\mathbin{\\#}B)^t A(A^{-1}\\mathbin{\\#}B)^t .\n$$\n\n对任意这样的 $A,B$、任意 $t\\in(0,1)\\setminus\\{1/2\\}$ 以及任意 $0<q\\le 1$，下列蕴含式是否成立？\n\n$$\nA\\natural_t B\\le I \\quad\\Longrightarrow\\quad A^q\\natural_t B^q\\le I .\n$$\n\nLean 目标对任意维数 $m$ 的复 $m\\times m$ 正定矩阵陈述此蕴含式。任一维数中的反例也能否证原算子问题中的全称断言。",
+      "title": "加权谱几何均值的 Ando–Hiai 性质（Seo–Wada–Yamazaki 问题 3.11）"
+    }
+  },
+  "repository": "lean4human/L4H-20261210-043651-F537-seo-wada-yamazaki-problem-3-11-spectral-ando-hiai",
+  "review_scope": {
+    "boundary_cases": "The weight endpoints and midpoint are excluded. The exponent zero is excluded and exponent one is included. The empty matrix case is trivial and the cited counterexample has dimension two.",
+    "correspondence": {
+      "conclusion": "The unpowered spectral mean inequality implies the same comparison for the mean of both q powers, retaining the original weight and identity matrix.",
+      "correspondence": "The README states the operator question and introduces the finite matrix restriction explicitly. The Lean definitions and binders instantiate the displayed formulas on that restriction.",
+      "definitions": "Section 1 on pp. 1–2 supplies the Löwner order and the means. The Lean definitions use real continuous functional calculus, the ordinary geometric mean and a spectral sandwich.",
+      "hypotheses": "The target binds real parameters t and q and the stated ranges, then two positive definite complex matrices of a common arbitrary finite size.",
+      "reviewer": "site-review-pAaqwJohwW4i22UZybSxDj7v3mAQm80mCQ_BReIjiFA",
+      "scope": "The target is the universal finite-dimensional affirmative proposition. A finite witness also refutes the universal operator question in the source.",
+      "source_statement": "Problem 3.11 on p. 10 asks whether the same-weight spectral geometric Ando–Hiai implication holds for all strictly positive pairs and all specified t and q."
+    },
+    "dependencies": "Mathlib supplies the real continuous functional calculus, complex matrices, positive definiteness and matrix order. The target is independent of the separately cited TrureTuring refutation.",
+    "domains": "The source takes bounded strictly positive operators on a complex Hilbert space. The Lean target takes real scalar parameters, a natural dimension and two complex positive definite matrices.",
+    "nonvacuity": "For size two take identity inputs, t equal to one-quarter and q equal to one-half. Strict positivity and the antecedent hold for this pair.",
+    "preparer": "site-publication-b54c7f1fc5040d6714b3867d1125d9248bfd42cf",
+    "reviewer": "site-review-pAaqwJohwW4i22UZybSxDj7v3mAQm80mCQ_BReIjiFA",
+    "source_sha256": "ac280d1ecd6750b79616b1e2a51d45efacb990961c90553caddb6f424abdccee",
+    "target_digest": "4c4dd70bb29f85b1838c33df93727fb10ac7e7c38570d13890df7e52941cea79"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Yuki Seo",
+      "Shuhei Wada",
+      "Takeaki Yamazaki"
+    ],
+    "locator": "§3, Problem 3.11, p. 10 of arXiv:2512.22807v1. Definitions in §1, pp. 1–2. Theorem 3.9 and Remark 3.10 on p. 9 give the sufficient range and its open extension.",
+    "path": "README.md",
+    "prior_credit": "Seo, Wada, and Yamazaki pose Problem 3.11 and prove the sufficient exponent range in Theorem 3.9. TrureTuring later refutes the universal implication with a positive definite complex 2 × 2 counterexample at q = 1/2. The refutation is the cited fixed Lean theorem.",
+    "revision": "b54c7f1fc5040d6714b3867d1125d9248bfd42cf",
+    "sha256": "ac280d1ecd6750b79616b1e2a51d45efacb990961c90553caddb6f424abdccee"
+  },
+  "source_digest": "ac280d1ecd6750b79616b1e2a51d45efacb990961c90553caddb6f424abdccee",
+  "sources": {
+    "README.md": {
+      "sha256": "ac280d1ecd6750b79616b1e2a51d45efacb990961c90553caddb6f424abdccee"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nopen scoped ComplexOrder MatrixOrder\n\nnoncomputable def SWYProblem311.matrixPower {n : Type*} [Fintype n] [DecidableEq n]\n    (A : Matrix n n ℂ) (p : ℝ) : Matrix n n ℂ :=\n  cfc (fun x : ℝ => x ^ p) A\n\nnoncomputable def SWYProblem311.geometricMean {n : Type*} [Fintype n] [DecidableEq n]\n    (A B : Matrix n n ℂ) : Matrix n n ℂ :=\n  SWYProblem311.matrixPower A (1 / 2) *\n    SWYProblem311.matrixPower\n      (SWYProblem311.matrixPower A (-1 / 2) * B *\n        SWYProblem311.matrixPower A (-1 / 2)) (1 / 2) *\n    SWYProblem311.matrixPower A (1 / 2)\n\nnoncomputable def SWYProblem311.spectralGeometricMean {n : Type*} [Fintype n] [DecidableEq n]\n    (A B : Matrix n n ℂ) (t : ℝ) : Matrix n n ℂ :=\n  let P := SWYProblem311.matrixPower (SWYProblem311.geometricMean A⁻¹ B) t\n  P * A * P\n\ndef wishpool_target_prop : Prop :=\n  ∀ (t q : ℝ), 0 < t → t < 1 → t ≠ 1 / 2 → 0 < q → q ≤ 1 →\n    ∀ (m : ℕ) (A B : Matrix (Fin m) (Fin m) ℂ), A.PosDef → B.PosDef →\n      SWYProblem311.spectralGeometricMean A B t ≤ 1 →\n      SWYProblem311.spectralGeometricMean\n        (SWYProblem311.matrixPower A q) (SWYProblem311.matrixPower B q) t ≤ 1\n",
+    "state": "preparing",
+    "target_digest": "4c4dd70bb29f85b1838c33df93727fb10ac7e7c38570d13890df7e52941cea79"
+  },
+  "target_id": "proposition"
+}
