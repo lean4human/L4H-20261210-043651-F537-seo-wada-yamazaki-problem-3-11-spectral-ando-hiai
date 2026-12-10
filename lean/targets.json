@@ -9,5 +9,35 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261210-043651-F537-seo-wada-yamazaki-problem-3-11-spectral-ando-hiai",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Let $A,B$ be bounded, strictly positive operators on a complex Hilbert space. Write $\\#$ for the geometric mean and $\\natural_t$ for the weighted spectral geometric mean, defined by\n\n$$\nX\\mathbin{\\#}Y\n= X^{1/2}\\bigl(X^{-1/2}YX^{-1/2}\\bigr)^{1/2}X^{1/2},\n\\qquad\nA\\natural_t B=(A^{-1}\\mathbin{\\#}B)^t A(A^{-1}\\mathbin{\\#}B)^t .\n$$\n\nIs the following implication valid for every such pair $A,B$, every $t\\in(0,1)\\setminus\\{1/2\\}$ and every $0<q\\le 1$?\n\n$$\nA\\natural_t B\\le I \\quad\\Longrightarrow\\quad A^q\\natural_t B^q\\le I .\n$$\n\nThe Lean target states this implication for positive definite complex $m\\times m$ matrices in every dimension $m$. A counterexample in any dimension also answers the operator question in the negative.",
+          "title": "The Ando–Hiai property for the weighted spectral geometric mean (Seo–Wada–Yamazaki, Problem 3.11)",
+          "value": "The question asks whether the sufficient range $q\\le\\min\\{t/(1-t),(1-t)/t\\}$ in Theorem 3.9 can be extended to all $0<q\\le 1$ at all weights under consideration."
+        },
+        "zh": {
+          "statement": "设 $A,B$ 是复希尔伯特空间上的有界严格正算子。记几何均值为 $\\#$，加权谱几何均值为 $\\natural_t$，定义如下。\n\n$$\nX\\mathbin{\\#}Y\n= X^{1/2}\\bigl(X^{-1/2}YX^{-1/2}\\bigr)^{1/2}X^{1/2},\n\\qquad\nA\\natural_t B=(A^{-1}\\mathbin{\\#}B)^t A(A^{-1}\\mathbin{\\#}B)^t .\n$$\n\n对任意这样的 $A,B$、任意 $t\\in(0,1)\\setminus\\{1/2\\}$ 以及任意 $0<q\\le 1$，下列蕴含式是否成立？\n\n$$\nA\\natural_t B\\le I \\quad\\Longrightarrow\\quad A^q\\natural_t B^q\\le I .\n$$\n\nLean 目标对任意维数 $m$ 的复 $m\\times m$ 正定矩阵陈述此蕴含式。任一维数中的反例也能否证原算子问题中的全称断言。",
+          "title": "加权谱几何均值的 Ando–Hiai 性质（Seo–Wada–Yamazaki 问题 3.11）",
+          "value": "定理 3.9 给出的充分范围是 $q\\le\\min\\{t/(1-t),(1-t)/t\\}$。本题问，对所考虑的每个权重，能否把这个范围扩展到所有 $0<q\\le 1$。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Yuki Seo",
+          "Shuhei Wada",
+          "Takeaki Yamazaki"
+        ],
+        "locator": "§3, Problem 3.11, p. 10 of arXiv:2512.22807v1. Definitions in §1, pp. 1–2. Theorem 3.9 and Remark 3.10 on p. 9 give the sufficient range and its open extension.",
+        "path": "README.md",
+        "prior_credit": "Seo, Wada, and Yamazaki pose Problem 3.11 and prove the sufficient exponent range in Theorem 3.9. TrureTuring later refutes the universal implication with a positive definite complex 2 × 2 counterexample at q = 1/2. The refutation is the cited fixed Lean theorem.",
+        "revision": "b54c7f1fc5040d6714b3867d1125d9248bfd42cf",
+        "sha256": "ac280d1ecd6750b79616b1e2a51d45efacb990961c90553caddb6f424abdccee"
+      },
+      "state": "preparing",
+      "target_digest": "4c4dd70bb29f85b1838c33df93727fb10ac7e7c38570d13890df7e52941cea79"
+    }
+  }
 }
